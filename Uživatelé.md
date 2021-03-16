@@ -1,5 +1,3 @@
-# Uživatelé
-
 V systému existují celkem 3 role **master** (Hlavní správce), **admin** (Správce) a **parent** (Rodič). 
 
 - Do administrátorské části má přístup pouze master a admin.
