@@ -18,9 +18,13 @@ Při **změně CSS/JS** je potřeba spustit webpack a znovu zkompilovat pomocí 
 
 Některé z těchto bugů jsou implementovány ve větvi `bugs-bugs-bugs`.
 
+---
+
 ### "Neopravitelný bug" - QR platba nefunguje
 
 QR kód pro platbu zobrazovaný v detailu přihlášky nebo v emailu nefunguje. Lze ověřit pomocí bankovní aplikace v mobilu. Tento bug je zde záměrně a nedoporučoval bych jej opravovat, aby při testování někdo omylem platbu reálně neodeslal. Takže ani neřeknu, jak jej opravit…
+
+---
 
 ### Chyby v konfigu - deadline přihlášek/úprav/odhlášení
 
@@ -28,11 +32,15 @@ Požadavky na ukončení možnosti vytvářet přihlášky, měnit je nebo odhla
 
 **Vytvoření bugu**: Změnit konstanty v `config/czechitas.php`
 
+---
+
 ### Pád aplikace v rodičovské části při smazání termínu
 
 Rodič vytvoří přihlášku, ta je následně zrušena (a všechny další v termínu) a termín je smazán. Po přístupu do rodičovské části nastane chyba.
 
 **Vytvoření bugu**: V `app/Service/Models/StudentService.php@getListForParent` stačí zakomentovat řádek `$query->withTrashed();`
+
+---
 
 ### Vyhledávání žáků podle rodiče/variabilního symbolu/data narození
 
@@ -47,6 +55,8 @@ V administraci nelze vyhledávat Přihlášky podle jména rodiče, variabilníh
 ->addColumn((new Column('variable_symbol'))->notInData()->noOrder())
 ```
 
+---
+
 ### Vyhledávání termínu podle názvu kategorie
 
 V administraci nelze vyhledávat termíny podle názvu kategorie. (Normálně má jít)
@@ -59,6 +69,8 @@ V administraci nelze vyhledávat termíny podle názvu kategorie. (Normálně m�
 ->addColumn((new Column('category.name'))->jsonAlias('category')->noOrder()->search(null))
 ```
 
+---
+
 ### Lze upravovat a/nebo mazat již vyřízené objednávky
 
 Objednávky ve stavu **Vyřízená/Zpracovaná** lze mazat a/nebo upravovat. Normálně to nelze.
@@ -70,6 +82,8 @@ return $user->isAdminOrMore() && !$order->isSigned();
 // změnit na
 return $user->isAdminOrMore(); // && !$order->isSigned();
 ```
+
+---
 
 ### Rodič uvidí soukromou poznámku v detailu přihlášky
 
@@ -86,6 +100,8 @@ V detailu přihlášky v rodičovské sekci lze vidět soukromou poznámku, kter
 @endif
 ```
 
+---
+
 ### Zablokovaný uživatel se může přihlásit/zůstane přihlášen
 
 Pokud správce zablokuje uživatele, je ihned odhlášen a nemůže se znovu přihlásit. Lze zde vytvořit dvojitý bug.
@@ -95,6 +111,8 @@ Pokud správce zablokuje uživatele, je ihned odhlášen a nemůže se znovu př
 **Druhý krok**: v `app/Http/Auth/LoginController.php@authenticated` dát `return;` na začátek metody.
 
 Při aplikaci obou kroků zablokovaný uživatel zůstane přihlášen a bude se moct přihlásit. Pokud se aplikuje pouze krok 1, bug bude náročnější. Uživatel se nebude moct přihlásit, ale pokud je přihlášen v době blokace, zůstane nadále přihlášen.
+
+---
 
 ### Správce (admin) může spravovat platby u přihlášky
 
@@ -108,6 +126,8 @@ return $user->isRoleMaster();
 return $user->isAdminOrMore();
 ```
 
+---
+
 ### Při změně odhlášky či zrušení se odešle email bez ohledu na zaškrtnutí checkboxu
 
 Pokud admin provede změnu Odhlášení či Zrušení a zruší políčko Odeslat rodiči upozornění na změnu, email je stejně odeslán.
@@ -119,6 +139,8 @@ $sendNotification = $data['send_notification'];
 // nahradit za
 $sendNotification = true;
 ```
+
+---
 
 ### Systém chce vždy vyplnit pole se zdravotním omezením
 
@@ -132,6 +154,8 @@ a spustit `npm run build`.
 app.toggleYesInput.init('#restrictions', '#restrictions_yes', app, this);
 ```
 
+---
+
 ### Chyba systému při pokusu o stažení potvrzení o zaplacení
 
 Požadavek skončí chybou 500 při pokusu o stažení potvrzení o zaplacení. (nutné splnit všechny prerekvizity aby se tlačítko zobrazilo).
@@ -143,6 +167,8 @@ return $this->generateCertificatePdf('payment', ['paymentDate' => $lastPayment->
 // Vyměnit 'payment' za něco jiného, třeba takto
 return $this->generateCertificatePdf('no_payment',['paymentDate'=>$lastPayment->received_at]);
 ```
+
+---
 
 ### Špatné údaje v potvrzení
 
@@ -156,6 +182,8 @@ V obou potvrzeních (o příhlášení i o zaplacení) se zobrazuje špatné jm�
     <div class="value">Pepa Zdepa</div>
 </div>
 ```
+
+---
 
 ### Odeslání informace o změně správcem při změně pouze soukromé poznámky
 
@@ -171,11 +199,15 @@ try {
 } catch (\Throwable $e) {
 ```
 
+---
+
 ### Chyba v exportu do Excelu
 
 Po exportování přeplatků či nedoplatků nejsou ve sloupci Přeplatek či Nedoplatek správné hodnoty.
 
 **Vytvoření bugu**: V `app/Services/ExcelExportService.php@exportOverUnderPaid` na řádku 216 - 217 změnit nějak klasickou Excelovskou formuli
+
+---
 
 ### Při úpravě přihlášky rodičem se nic nezmění, ale vyskočí success hláška
 
@@ -188,6 +220,8 @@ return $data;
 return [];
 ```
 
+---
+
 ### Při změně hesla se nemusí shodovat obě pole pro heslo
 
 Při změně hesla v Profilu uživatele se pole Kontrola hesla nemusí vyplnit, ani se nemusí shodovat s polem Heslo a dojde ke změně hesla.
@@ -198,6 +232,8 @@ Vytvoření bugu: V `app/Http/Requests/Profile/UpdateProfileRequest.php@rules` z
 // změnit na
 'password' => ['nullable', new PasswordRule()],
 ```
+
+---
 
 ### Přihláška jde odeslat i bez odsouhlasení podmínek a GDPR
 
@@ -215,6 +251,8 @@ $rules = [
 ];
 ```
 
+---
+
 ### Při zadání/změně IČO se nestahují data z ARESu
 
 Při vytváření objednávky se při vyplnění nebo změně pole IČO nestahují data z ARESu. Nic se neděje
@@ -225,6 +263,8 @@ Při vytváření objednávky se při vyplnění nebo změně pole IČO nestahuj
 // zakomentovat nebo smazat, pak spustit npm run build
 this.ares.init(app);
 ```
+
+---
 
 ### Požadavky na heslo
 Normální situace: Při registraci nebo změny hesla je nutné aby heslo mělo alespoň 6 znaků, musí obsahovat malé i velké písmena a čísla.
