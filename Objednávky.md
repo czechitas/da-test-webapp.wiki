@@ -1,5 +1,3 @@
-# Objednávky
-
 ## Vytvoření objednávky
 
 Je možné i **bez přihlášení**. Po vyplnění formuláře je odeslán email na email zadaný v objednávce a také na email z konfigurace `config('czechitas.admin_mail')`. Pokud se tyto emaily shodují, je odeslán pouze 1 email.
