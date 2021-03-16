@@ -1,5 +1,7 @@
 :house: [Domů](Home)
 
+:dvd: [Schéma databáze](Schéma-databáze)
+
 ### :computer: Aplikace
 - [Uživatelé](Uživatelé)
 - [Objednávky](Objednávky)
