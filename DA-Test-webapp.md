@@ -1,5 +1,3 @@
-# DA Test webapp
-
 Aplikace pro Czechitas Digitální Akademii Testování.
 
 ## Základní rozvržení aplikace
