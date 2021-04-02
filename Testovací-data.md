@@ -16,7 +16,7 @@ Pro smazání všech dat a znovu vytvoření lze spustit `artisan` příkaz:
 php artisan migrate:refresh
 ```
 
-> :info: Jak spustit `artisan` příkazy v Heroku popisuje [kapitola níže](#spouštění-artisan-příkazů-v-běžící-aplikaci)
+> :information_source: Jak spustit `artisan` příkazy v Heroku popisuje [kapitola níže](#spouštění-artisan-příkazů-v-běžící-aplikaci)
 
 ## Testovací data včetně objednávek, termínů a přihlášek
 
@@ -34,7 +34,7 @@ Data je možné importovat spuštění a `artisan` příkazu:
 php artisan db:seed --class=TestDataSeeder
 ```
 
-> :info: Jak spustit `artisan` příkazy v Heroku popisuje [kapitola níže](#spouštění-artisan-příkazů-v-běžící-aplikaci)
+> :information_source:  Jak spustit `artisan` příkazy v Heroku popisuje [kapitola níže](#spouštění-artisan-příkazů-v-běžící-aplikaci)
 
 #### Automatické vložení všech dat při vytvoření aplikace
 
