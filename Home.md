@@ -22,7 +22,7 @@ V souboru `config/czechitas.php` je základní konfigurace systému, důležité
 
 ### Emaily
 
-Emaily se odesílají pouze v případě, že je nakonfigurován driver (default `array` tj zahozeno). Více na [https://laravel.com/docs/8.x/mail#configuration](https://laravel.com/docs/8.x/mail#configuration)
+Emaily se odesílají pouze v případě, že je nakonfigurován driver (default `array` tj zahozeno). Více na [https://laravel.com/docs/mail#configuration](https://laravel.com/docs/mail#configuration)
 I v případě, že se emaily reálně neodesílají, notifikace ohledně přihlášek se ukládá do souborů a databáze. Tedy v přihlášce je lze nalézt v sekci **Odeslané emaily**.
 
 ### Logy
