@@ -6,7 +6,7 @@ Při instalaci na Heroku jsou automaticky spuštěny skripty definovány v compo
 
 1. Příkaz `php artisan migrate --force` provede migrace definované v `database/migrations`
 1. V souboru `2021_03_01_214449_seed_data.php` je spuštěn import dat ze souboru `database/seeds/DatabaseSeeder.php`
-1. Po čerstvé instalaci jsou tedy **vloženy 2 uživatelské účty** definované ve zmíněném souboru.
+1. Po čerstvé instalaci jsou tedy **vloženy 2 uživatelské účty** definované ve [zmíněném souboru](https://github.com/czechitas/da-test-webapp/blob/master/database/seeds/DatabaseSeeder.php).
 
 ## Smazání existujícího DB schématu a znovu vytvoření
 
