@@ -271,3 +271,67 @@ Normální situace: Při registraci nebo změny hesla je nutné aby heslo mělo 
 Lze vytvořit bug tak, že pravidla budou striktnější nebo méně striktní
 
 **Vytvoření bugu**: V `config/passwordrule.php` lze změnit nastavení požadavků na hesla
+
+---
+
+### Po změně obrázku kategorie browser má ulžeon starý v cache
+
+Když se změní obrázek kategorie, změní se `?v=XXX` v URL aby se invalidovala cache. Bug lze vytvořit tak, že se zruší `?v=XXX` parametr a vrátí se jen URL bez parametru.
+
+> :information_source: Toto může vypadat jako bug, kdy se obrázek neuloží. Stačí ale mít otevřené Dev Tools a zakázanou cache a výměna obrázku bude fungovat. 
+
+**Vytvoření bugu**: V `app/Services/Models/CategoryService.php@getImageUrl` vložit na první řádek funkce:
+
+```php
+return UploadStorageService::url($this->getImagePath());
+``` 
+
+--- 
+
+### Zobrazení odeslaného emailu vrací error 500
+
+Při zobrazení obsahu odeslaného emailu se zobrazí Error 500 jak v sekci rodiče tak admina.
+
+**Vytvoření bugu**: V `app/Services/Models/SendEmailService.php@getFileContent` vložit na první řádek funkce:
+
+```php
+return null;
+``` 
+
+### Špatné Czechitas logo ve footeru
+
+V `public` složce je navíc jedno další logo, které není validní logo Czechitas a lze jej použít.
+
+**Vytvoření bugu**: V `resources/views/layouts/__footer.blade.php` vyměnit obrázek:
+
+```blade
+<img src="{{ asset('img/logo_footer.png') }}" alt="Logo" class="mb-3">
+{{-- Vyměnit za --}}
+<img src="{{ asset('img/logo_footer-old.png') }}" alt="Logo" class="mb-3">
+``` 
+
+---
+
+### Pomalé načítání seznamu odeslaných emailů v rodičovské sekci
+
+Při vstupu na stránku odeslaných emailů v rodičovské sekci se seznam načítá strašně dlouho `> 10s`.
+
+**Vytvoření bugu**: V `app/Http/Controllers/StudentController.php@sendEmails` vložit na začátek funkce `sleep(10);`
+
+---
+
+### Pod 760px se rozpadá responzivní zobrazení
+
+Nejvíce to lze pozorovat na menu, které se nezmění na "hamburger". Takže na menších displejích přetéká. Po přihlášení je menu většinou menší, takže je to lépe pozorovatelné bez přihlášení.
+
+**Vytvoření bugu**: V `resources/assets/sass/_custom_settings.scss` vložit na konec kód níže a spustit `npm run build`.
+
+```scss
+$grid-breakpoints: (
+  xs: 0,
+  sm: 20px,
+  md: 28px,
+  lg: 992px,
+  xl: 1200px
+) !default;
+```
