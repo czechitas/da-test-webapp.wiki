@@ -18,7 +18,7 @@ Systém je rozdělen do několika částí. Uživatelé, Objednávky, Termíny a
 
 ## Pár informací ke konfiguraci
 
-V souboru `config/czechitas.php` je základní konfigurace systému, důležité jsou především části student a `admin_email` na které se odkazuje i v následujícím textu. Konfigurace se načítá pomocí funkce config, například takto: `config('czechitas.student.login_before_start')`
+V souboru `config/czechitas.php` je základní konfigurace systému, důležité jsou především části `student` a `admin_email` na které se odkazuje i v následujícím textu. Konfigurace se načítá pomocí funkce config, například takto: `config('czechitas.student.login_before_start')`
 
 ### Emaily
 
@@ -27,4 +27,4 @@ I v případě, že se emaily reálně neodesílají, notifikace ohledně přihl
 
 ### Logy
 
-Po přihlášení jako správce (master či admin) lze na stránce `/logs` prohlížet všechny logy systému.
+Po přihlášení jako správce (master či admin) lze na stránce `/logs` prohlížet všechny logy systému. Což jsou jen error logy více méně.
