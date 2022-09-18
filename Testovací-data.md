@@ -8,6 +8,17 @@ Při instalaci na Heroku jsou automaticky spuštěny skripty definovány v compo
 1. V souboru `2021_03_01_214449_seed_data.php` je spuštěn import dat ze souboru `database/seeds/DatabaseSeeder.php`
 1. Po čerstvé instalaci jsou tedy **vloženy 2 uživatelské účty** definované ve [zmíněném souboru](https://github.com/czechitas/da-test-webapp/blob/master/database/seeds/DatabaseSeeder.php).
 
+### Oprava 2 hlavních uživatelských účtů
+
+Po čisté instalaci je vložen `master` a `admin` účet, viz link výše. Účastnice si často tento jediný master účet zablokují nebo změní heslo apod. Pro opravu obou účtu stačí spustit tento SQL skript.
+
+```sql
+INSERT INTO users(name, email, password, is_blocked, role)
+VALUES ('Robin Master', 'da-app.master@czechitas.cz', '$2a$10$9.s3g73qFiLWzEF9JJrdNOvXpR7BGnoa6LJPdlqUWf0XyY22XF9fS', 0, 'master'),
+('Lišák Admin', 'da-app.admin@czechitas.cz', '$2a$10$m7J/m9aXXJheS6vCmEiIp.0ltjVKcQL.iNmqviCRYMMAQFTWoCAey', 0, 'admin')
+ON DUPLICATE KEY UPDATE name=VALUES(name), email = VALUES(email), password = VALUES(password), is_blocked = 0, role = VALUES(role);
+``` 
+
 ## Smazání existujícího DB schématu a znovu vytvoření
 
 Pro smazání všech dat a znovu vytvoření lze spustit `artisan` příkaz:
