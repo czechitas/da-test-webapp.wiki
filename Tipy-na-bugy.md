@@ -335,3 +335,34 @@ $grid-breakpoints: (
   xl: 1200px
 ) !default;
 ```
+
+---
+
+### XSS (Cross-site scripting) zranitelnost
+
+V systému je pár XSS zranitelností. Nejjednodušší je do daných polí vložit třeba `<script>alert(1);</script>`. To vyhodí jen pop-up. Pro trochu razantnější "útok" lze vložit třeba `<script>document.body.innerHTML=""</script>`.
+
+Nejjednodušší je zakomentovat tento kód v `resources/assets/js/partials/app.js`.
+
+```js
+if (this.dtConfig.columns) {
+  var targets = [];
+  for (var i = 0; i < this.dtConfig.columns.length; i++) {
+    targets.push(i)
+  }
+
+  if (this.dtConfig.columnDefs) {
+    this.dtConfig.columnDefs.push({targets:targets, render: this.preventXSSRenderer});
+  }else{
+    this.dtConfig.columnDefs = [{targets:targets, render: this.preventXSSRenderer}];
+  }
+}
+```
+
+Poté je možné kód vkládat `<script>` do těchto polí:
+
+  - Uživatelé, pole jméno
+  - Objednávky, pole Odběratel
+  - Přihlášky, pole jméno i příjmení
+ 
+A možná pár dalších, na které jsem zapomněl
