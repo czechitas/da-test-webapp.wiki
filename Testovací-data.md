@@ -13,10 +13,10 @@ Při instalaci na Heroku jsou automaticky spuštěny skripty definovány v compo
 Po čisté instalaci je vložen `master` a `admin` účet, viz link výše. Účastnice si často tento jediný master účet zablokují nebo změní heslo apod. Pro opravu obou účtu stačí spustit tento SQL skript.
 
 ```sql
-INSERT INTO users(name, email, password, is_blocked, role)
-VALUES ('Robin Master', 'da-app.master@czechitas.cz', '$2a$10$9.s3g73qFiLWzEF9JJrdNOvXpR7BGnoa6LJPdlqUWf0XyY22XF9fS', 0, 'master'),
-('Lišák Admin', 'da-app.admin@czechitas.cz', '$2a$10$m7J/m9aXXJheS6vCmEiIp.0ltjVKcQL.iNmqviCRYMMAQFTWoCAey', 0, 'admin')
-ON DUPLICATE KEY UPDATE name=VALUES(name), email = VALUES(email), password = VALUES(password), is_blocked = 0, role = VALUES(role);
+INSERT INTO users(name, email, password, is_blocked, role, created_at, updated_at)
+VALUES ('Robin Master', 'da-app.master@czechitas.cz', '$2a$10$9.s3g73qFiLWzEF9JJrdNOvXpR7BGnoa6LJPdlqUWf0XyY22XF9fS', 0, 'master', NOW(), NOW()),
+('Lišák Admin', 'da-app.admin@czechitas.cz', '$2a$10$m7J/m9aXXJheS6vCmEiIp.0ltjVKcQL.iNmqviCRYMMAQFTWoCAey', 0, 'admin', NOW(), NOW())
+ON DUPLICATE KEY UPDATE name=VALUES(name), email = VALUES(email), password = VALUES(password), is_blocked = 0, role = VALUES(role), updated_at = NOW();
 ``` 
 
 ## Smazání existujícího DB schématu a znovu vytvoření
