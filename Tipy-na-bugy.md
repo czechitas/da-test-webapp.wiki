@@ -228,9 +228,9 @@ Při změně hesla v Profilu uživatele se pole Kontrola hesla nemusí vyplnit, 
 Vytvoření bugu: V `app/Http/Requests/Profile/UpdateProfileRequest.php@rules` změnit:
 
 ```php
-'password' => ['nullable', new PasswordRule(), 'confirmed'],
+'password' => ['nullable', Password::defaults(), 'confirmed'],
 // změnit na
-'password' => ['nullable', new PasswordRule()],
+'password' => ['nullable', Password::defaults()],
 ```
 
 ---
@@ -270,7 +270,10 @@ this.ares.init(app);
 Normální situace: Při registraci nebo změny hesla je nutné aby heslo mělo alespoň 6 znaků, musí obsahovat malé i velké písmena a čísla.
 Lze vytvořit bug tak, že pravidla budou striktnější nebo méně striktní
 
-**Vytvoření bugu**: V `config/passwordrule.php` lze změnit nastavení požadavků na hesla
+**Vytvoření bugu**: V `app/Providers/AppServiceProvider.php` lze změnit nastavení požadavků na hesla
+```php
+Password::defaults(static fn () => Password::min(6)->letters()->mixedCase()->numbers());
+```
 
 ---
 
