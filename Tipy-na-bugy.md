@@ -369,3 +369,18 @@ Poté je možné kód vkládat `<script>` do těchto polí:
   - Přihlášky, pole jméno i příjmení
  
 A možná pár dalších, na které jsem zapomněl
+
+
+---
+
+### Jiná FE a BE validace při úpravě přihlášky rodičem (Bug no. 39)
+
+1. Pole pro jméno a příjmení je readonly. Pokud se jeho hodnota změní, bude přesto uloženo.
+1. Přidáním dalšího pole `term_id` lze změnit také termín přihlášky
+
+**Vytvoření bugu**: V `app/Http/Requests/Student/UpdateStudentRequest.php` zakomentovat všechny řádky s `unset` kromě s `terms_conditions`.
+
+Následně přes vývojářské nástroje:
+
+1. Odebrat `readonly` atribut na stránce editace přihlášky v sekci rodiče a změnit pole.
+1. Přidat pole `<input type="text" name="term_id">` a změnit ID termínu a odeslat.
